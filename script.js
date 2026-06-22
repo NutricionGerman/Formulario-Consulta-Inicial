@@ -241,6 +241,17 @@ function showSuccess() {
         }
     }
 
+    const testimonialsContainer = document.getElementById('testimonialsContainer');
+    if (testimonialsContainer) {
+        let genero = '';
+        const generoRadios = document.getElementsByName('genero');
+        for (let r of generoRadios) { if(r.checked) genero = r.value; }
+        
+        if (genero === 'Hombre' && (objetivo === 'Perder Grasa' || objetivo === 'Ganar Músculo')) {
+            testimonialsContainer.style.display = 'block';
+        }
+    }
+
     const telefono = "5493812078853";
     const url = `https://wa.me/${telefono}?text=${encodeURIComponent(mensaje)}`;
 
