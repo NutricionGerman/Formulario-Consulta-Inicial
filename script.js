@@ -184,7 +184,7 @@ document.getElementById('checkinForm').addEventListener('submit', function (e) {
     const originalText = btn.innerText;
 
     btn.disabled = true;
-    btn.innerText = 'Enviando... 🔄';
+    btn.innerHTML = '<span class="spinner"></span> Enviando datos...';
 
     const formData = new FormData(this);
 
