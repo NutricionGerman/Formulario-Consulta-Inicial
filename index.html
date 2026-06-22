@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Consulta Inicial de Nutrición</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="wizard-container">
+
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progressBox">
+            <div class="progress-header">
+                <span id="stepLabel">Bienvenid@</span>
+                <span id="stepCount">Paso 1 de 5</span>
+            </div>
+            <div class="progress-track">
+                <div class="progress-fill" id="progressBar"></div>
+            </div>
+        </div>
+
+        <form id="checkinForm" novalidate>
+
+            <!-- STEP 1: Datos Personales (Contacto) -->
+            <div class="step active" data-step="1">
+                <h2>¡Hola! 👋</h2>
+                <p class="description">Gracias por tu interés. Para darte el mejor plan, necesito conocerte un poco.
+                    ¿Empezamos?</p>
+
+                <div class="input-group">
+                    <label style="display:block; margin-bottom:8px; font-weight:500;">Tu Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" placeholder="Ej: Juan Perez" required>
+                </div>
+
+                <div class="input-group">
+                    <label style="display:block; margin-bottom:8px; font-weight:500;">Tu Email (Importante)</label>
+                    <input type="email" id="email" name="email" placeholder="ejemplo@correo.com" required>
+                </div>
+
+                <div class="input-group">
+                    <label style="display:block; margin-bottom:8px; font-weight:500;">Tu WhatsApp / Teléfono</label>
+                    <input type="tel" id="telefono" name="telefono" placeholder="+54 9 11..." required>
+                </div>
+
+                <div class="buttons-footer">
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Siguiente 👉</button>
+                </div>
+            </div>
+
+            <!-- STEP 2: Datos Físicos Básicos -->
+            <div class="step" data-step="2">
+                <h2>Sobre ti 👤</h2>
+                <p class="description">Datos básicos para entender tu punto de partida.</p>
+
+                <div class="input-group">
+                    <label>Género</label>
+                    <div class="radio-group" style="display:flex; gap:15px; margin-top:5px;">
+                        <label style="font-weight:400; cursor:pointer;">
+                            <input type="radio" name="genero" value="hombre" required onchange="updateBFPImages()">
+                            Hombre
+                        </label>
+                        <label style="font-weight:400; cursor:pointer;">
+                            <input type="radio" name="genero" value="mujer" required onchange="updateBFPImages()"> Mujer
+                        </label>
+                    </div>
+                </div>
+
+                <div class="input-group">
+                    <label>Fecha de Nacimiento</label>
+                    <input type="date" name="fecha_nacimiento" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Estatura (cm)</label>
+                    <input type="number" name="altura" placeholder="Ej: 175" required>
+                </div>
+
+                <div class="input-group">
+                    <label>Peso Actual Aproximado (kg)</label>
+                    <input type="number" name="peso" placeholder="Ej: 70.5" step="0.1" required>
+                </div>
+
+                <div class="buttons-footer">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- STEP 3: Objetivos -->
+            <div class="step" data-step="3">
+                <h2>Tus Objetivos 🎯</h2>
+                <p class="description">¿Qué es lo que más deseas lograr?</p>
+
+                <div class="input-group">
+                    <label style="display:block; margin-bottom:8px; font-weight:500;">Tu Objetivo Principal</label>
+                    <select name="objetivo" required id="objetivoSelect">
+                        <option value="" disabled selected>Selecciona...</option>
+                        <option value="Perder Grasa">Perder Grasa / Bajar de peso</option>
+                        <option value="Ganar Músculo">Ganar Músculo / Subir de peso</option>
+                        <option value="Rendimiento Deportivo">Mejorar Rendimiento Deportivo</option>
+                        <option value="Salud General">Mejorar Salud / Digestión</option>
+                        <option value="Transición Vegana/Vegetariana">Transición a dieta vegetariana/vegana</option>
+                        <option value="Mejorar Condición Médica">Mejorar condición médica</option>
+                        <option value="Otro">Otro</option>
+                    </select>
+                </div>
+
+                <div class="input-group">
+                    <label style="display:block; margin-bottom:8px; font-weight:500;">¿Tienes algún objetivo específico?
+                        (Opcional)</label>
+                    <textarea name="objetivo_especifico"
+                        placeholder="Ej: Quiero aprender a comer más rico y sano para evitar enfermedades a futuro..."
+                        style="min-height:80px;"></textarea>
+                </div>
+
+                <div class="buttons-footer">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- STEP 4: % Grasa Corporal (Visual) -->
+            <div class="step" data-step="4">
+                <h2>% Grasa Actual 📊</h2>
+                <p class="description">Selecciona la imagen que más se parezca a ti actualmente.</p>
+
+                <div class="bfp-container">
+                    <!-- Opciones Hombres -->
+                    <div id="bfp-options-hombre" class="bfp-options">
+                        <div class="bfp-image-grid">
+                            <label><input type="radio" name="bfp_actual" value="8-10%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/T1BNm6SS/image.png" alt="Hombre 8-10% grasa"><span>8-10%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="11-12%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/MTQ9S4Xm/image.png" alt="Hombre 11-12% grasa"><span>11-12%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="13-14%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/15tNVFcL/image.png" alt="Hombre 13-14% grasa"><span>13-14%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="15-16%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/cJNHhtw1/image.png" alt="Hombre 15-16% grasa"><span>15-16%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="17-18%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/1XgssywY/image.png" alt="Hombre 17-18% grasa"><span>17-18%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="19-20%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/43JGn6pc/image.png" alt="Hombre 19-20% grasa"><span>19-20%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="21-22%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/mg4kNFQL/image.png" alt="Hombre 21-22% grasa"><span>21-22%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="23-25%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/RZxd7GsW/image.png" alt="Hombre 23-25% grasa"><span>23-25%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="26-27%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/J4VzMBYN/image.png" alt="Hombre 26-27% grasa"><span>26-27%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="28-30%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/3RqVYmK2/image.png" alt="Hombre 28-30% grasa"><span>28-30%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="30%+" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/Bv74P8Sn/image.png" alt="Hombre 30%+ grasa"><span>30%+</span></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Opciones Mujeres -->
+                    <div id="bfp-options-mujer" class="bfp-options">
+                        <div class="bfp-image-grid">
+                            <label><input type="radio" name="bfp_actual" value="10-12%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/XvqSnB0v/image.png" alt="Mujer 10-12% grasa"><span>10-12%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="15-17%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/Prnj1q16/image.png" alt="Mujer 15-17% grasa"><span>15-17%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="18-20%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/W3DvwF9y/image.png" alt="Mujer 18-20% grasa"><span>18-20%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="21-24%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/t45pqHZB/image.png" alt="Mujer 21-24% grasa"><span>21-24%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="25-27%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/RFpk3S4T/image.png" alt="Mujer 25-27% grasa"><span>25-27%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="28-34%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/pX5HFF95/image.png" alt="Mujer 28-34% grasa"><span>28-34%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="35-40%" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/SR3bPyPK/image.png" alt="Mujer 35-40% grasa"><span>35-40%</span></div>
+                            </label>
+                            <label><input type="radio" name="bfp_actual" value="40%+" class="visually-hidden">
+                                <div class="bfp-image-option"><img src="https://i.postimg.cc/vZ9bpVbw/image.png" alt="Mujer 40%+ grasa"><span>40%+</span></div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div style="margin-top:20px;">
+                        <input type="radio" name="bfp_actual" value="No lo se" id="bfp_nose"> <label for="bfp_nose"
+                            style="display:inline; font-weight:normal;">No lo sé / No estoy seguro</label>
+                    </div>
+                </div>
+
+                <div class="input-group" style="margin-top:25px; border-top:1px solid #eee; padding-top:20px;">
+                    <label>¿Cuál es tu % de Grasa Ideal? (Opcional)</label>
+                    <input type="number" name="bfp_objetivo" placeholder="Ej: 15" min="5" max="50"
+                        style="max-width:150px;">
+                </div>
+
+                <div class="buttons-footer">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- STEP 5: Salud & Hábitos -->
+            <div class="step" data-step="5">
+                <h2>Salud & Estilo de Vida 🩺</h2>
+                <p class="description">Para asegurarnos que el plan sea seguro y efectivo.</p>
+
+                <div class="input-group">
+                    <label>¿Tienes alguna condición médica, lesión o alergia?</label>
+                    <textarea name="salud"
+                        placeholder="Ej: Resistencia a la insulina, dolor de rodilla, celiaquía... (Si no, pon 'Ninguna')"></textarea>
+                </div>
+
+                <div class="input-group">
+                    <label>Nivel de Actividad Física Actual</label>
+                    <select name="actividad" required>
+                        <option value="" disabled selected>Selecciona...</option>
+                        <option value="Sedentario">Sedentario (Oficina, poco movimiento)</option>
+                        <option value="Ligero">Ligero (Caminar, 1-2 días gym)</option>
+                        <option value="Moderado">Moderado (3-4 días gym/deporte)</option>
+                        <option value="Intenso">Intenso (5+ días, entrenamiento duro)</option>
+                    </select>
+                </div>
+
+                <div class="buttons-footer">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+                    <button type="button" class="btn btn-primary" onclick="nextStep()">Siguiente</button>
+                </div>
+            </div>
+
+            <!-- STEP 6: Confirmación -->
+            <div class="step" data-step="6">
+                <h2>Casi listo 🚀</h2>
+                <p class="description">¿Algo más que deba saber antes de nuestra reunión?</p>
+
+                <div class="input-group">
+                    <label>Comentarios adicionales (Opcional)</label>
+                    <textarea name="comentarios"
+                        placeholder="Ej: He hecho dieta keto antes, no me gusta el pescado, trabajo de noche..."></textarea>
+                </div>
+
+                <div class="buttons-footer">
+                    <button type="button" class="btn btn-secondary" onclick="prevStep()">Atrás</button>
+                    <button type="submit" class="btn btn-primary" id="submitBtn">Enviar Solicitud ✅</button>
+                </div>
+            </div>
+
+            <!-- STEP SUCCESS & CALENDLY -->
+            <div class="step" id="successStep">
+                <div class="success-content">
+                    <div style="font-size:3rem;">📅</div>
+                    <h2>¡Paso Final!</h2>
+                    <p class="description">Agenda tu <strong>Sesión de Diagnóstico Gratuita</strong> (15 min).
+                        <br><span style="font-size:0.9rem; color:#64748b;">
+                            Hablaremos de tus objetivos y veremos si somos el fit perfecto para trabajar juntos. Sin compromisos.
+                        </span>
+                    </p>
+
+                    <!-- CAL.COM WIDGET -->
+                    <div style="margin-top:20px; border: 1px solid #e2e8f0; border-radius:12px; overflow:hidden; display:flex; flex-direction:column; background:#fff;">
+                        <p style="text-align:center; padding:10px; font-size:0.9rem; color:#666; background:#f8f9fa; margin:0; border-bottom:1px solid #eee;">
+                            👇 Selecciona un horario y desliza si no ves los botones
+                        </p>
+                        <!-- CAL.COM INTEGRATION -->
+                        <iframe src="https://cal.com/germanauad.nutricion-89hmia/15min" width="100%" frameborder="0" style="width:100%; min-height:600px; max-height:80vh; overflow:auto;">
+                        </iframe>
+                    </div>
+
+                    <!-- BOTÓN WHATSAPP -->
+                    <a id="whatsappBtn" href="#" target="_blank" class="btn"
+                        style="display:block; margin-top:20px; background-color:#25D366; color:white; text-decoration:none; font-weight:bold; text-align:center;">
+                        📲 Confirmar por WhatsApp
+                    </a>
+
+                    <!-- HISTORIAS REALES MOVIDAS AL EXITO -->
+                    <div style="margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee;">
+                        <h3 style="color: var(--primary-color); margin-bottom: 15px;">Mientras esperas nuestra reunión...🚀</h3>
+                        <p class="description" style="font-size: 0.9rem;">Mira lo que otros alumnos han logrado. ¡Tú eres el próximo!</p>
+                        <div class="transformations-container" style="margin: 0; padding: 15px; border-radius: 12px; background: transparent;">
+                            <div class="transformations-grid" style="padding: 0; display:flex; flex-direction:column; gap:20px;">
+                                <div class="transformation-card">
+                                    <div class="transformation-images">
+                                        <div class="transformation-image">
+                                            <img src="assets/santiago-antes.png" style="background-color:#ddd;" alt="Santiago Antes">
+                                            <div class="transformation-badge">ANTES</div>
+                                        </div>
+                                        <div class="transformation-image">
+                                            <img src="assets/santiago-despues.png" style="background-color:#ccc;" alt="Santiago Después">
+                                            <div class="transformation-badge" style="background:#28a745;">DESPUÉS</div>
+                                        </div>
+                                    </div>
+                                    <div class="transformation-content" style="text-align: left;">
+                                        <div class="transformation-profile">
+                                            <div class="profile-image"><img src="assets/santiago-perfil.png" alt="Perfil Santiago"></div>
+                                            <div class="profile-info">
+                                                <h3>Santiago</h3>
+                                                <p>Perdió 29kg en 6 meses</p>
+                                            </div>
+                                        </div>
+                                        <div class="stat-item"><span class="stat-label">Peso</span><span class="stat-value">98kg → 69kg</span></div>
+                                        <div class="stat-item"><span class="stat-label">% Grasa</span><span class="stat-value">32% → 8%</span></div>
+                                    </div>
+                                </div>
+                                <div class="transformation-card">
+                                    <div class="transformation-images">
+                                        <div class="transformation-image">
+                                            <img src="assets/alvaro-antes.png" style="background-color:#ddd;" alt="Álvaro Antes">
+                                            <div class="transformation-badge">ANTES</div>
+                                        </div>
+                                        <div class="transformation-image">
+                                            <img src="assets/alvaro-despues.png" style="background-color:#ccc;" alt="Álvaro Después">
+                                            <div class="transformation-badge" style="background:#28a745;">DESPUÉS</div>
+                                        </div>
+                                    </div>
+                                    <div class="transformation-content" style="text-align: left;">
+                                        <div class="transformation-profile">
+                                            <div class="profile-image"><img src="assets/alvaro-perfil.png" alt="Perfil Álvaro"></div>
+                                            <div class="profile-info">
+                                                <h3>Álvaro</h3>
+                                                <p>Definición extrema en 3 meses</p>
+                                            </div>
+                                        </div>
+                                        <div class="stat-item"><span class="stat-label">Peso</span><span class="stat-value">85kg → 77kg</span></div>
+                                        <div class="stat-item"><span class="stat-label">% Grasa</span><span class="stat-value">22% → 14%</span></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <button type="button" class="btn btn-secondary" style="margin-top:20px;"
+                        onclick="location.reload()">Volver al inicio</button>
+                </div>
+            </div>
+
+        </form>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
