@@ -208,19 +208,37 @@ function showSuccess() {
     document.getElementById('successStep').classList.add('active');
     document.getElementById('successStep').style.display = 'block';
 
-    // Generar link de WhatsApp dinámico
-    const nombre = document.getElementById('nombre').value || "Alumno";
+    const urlParams = new URLSearchParams(window.location.search);
+    const yaAgendado = urlParams.get('agendado') === 'true';
 
-    // Obtener valores opcionales con manejo de errores simple
+    const nombre = document.getElementById('nombre').value || "Alumno";
     let objetivo = "Transformación";
     const objetivoSelect = document.querySelector('select[name="objetivo"]');
     if (objetivoSelect) objetivo = objetivoSelect.value;
 
-    let mensaje = `Hola Germán, completé el test y agendé mi sesión gratuita. Soy ${nombre} 👋. Mi objetivo es ${objetivo}`;
+    let mensaje = "";
 
-    const bfpInput = document.querySelector('input[name="bfp_objetivo"]');
-    if (bfpInput && bfpInput.value) {
-        mensaje += ` y aspiro a un ${bfpInput.value}% de grasa corporal`;
+    if (yaAgendado) {
+        // Modo "Paciente ya agendado por WhatsApp"
+        const calWidget = document.getElementById('calWidgetContainer');
+        if(calWidget) calWidget.style.display = 'none';
+        
+        const title = document.querySelector('#successStep h2');
+        if(title) title.innerText = '¡Datos recibidos! ✅';
+        
+        const desc = document.querySelector('#successStep .description');
+        if(desc) desc.innerHTML = 'Tus respuestas se han guardado en tu expediente. Como ya tenemos nuestro turno agendado, solo presiona el botón de abajo para avisarme y volver al chat.';
+        
+        document.getElementById('whatsappBtn').innerText = '📲 Ya completé todo, volver a WhatsApp';
+        
+        mensaje = `Hola Germán, ya completé mi formulario previo a la consulta. Soy ${nombre} 👋.`;
+    } else {
+        // Modo normal "Paciente nuevo de Instagram/Web"
+        mensaje = `Hola Germán, completé el test y agendé mi sesión gratuita. Soy ${nombre} 👋. Mi objetivo es ${objetivo}`;
+        const bfpInput = document.querySelector('input[name="bfp_objetivo"]');
+        if (bfpInput && bfpInput.value) {
+            mensaje += ` y aspiro a un ${bfpInput.value}% de grasa corporal`;
+        }
     }
 
     const telefono = "5493812078853";
